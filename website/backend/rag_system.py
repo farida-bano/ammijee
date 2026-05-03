@@ -16,9 +16,9 @@ load_dotenv()
 genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
 
 # Load the Gemini Pro model
-# Ensure 'gemini-pro' is available for text generation
+# Ensure 'gemini-2.5-flash' is available for text generation
 try:
-    generation_model = genai.GenerativeModel('gemini-1.5-flash')
+    generation_model = genai.GenerativeModel('gemini-2.5-flash')
 except Exception as e:
     print("Error loading Gemini model initially: {}".format(e)) # Changed message for clarity
     generation_model = None

@@ -3,6 +3,7 @@ from fastapi import FastAPI, Request, HTTPException, Depends
 from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.middleware.cors import CORSMiddleware
 from rag_system import generate_rag_response, get_llm_streaming_response
 from data_preprocessing import vector_store
 from data_preprocessing import initialize_vector_store
@@ -73,6 +74,15 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://localhost:8001"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # Define the base directory for the project (two levels up from backend)
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 FRONTEND_DIR = BASE_DIR / "website" / "frontend"
@@ -114,6 +124,11 @@ def translate_text(text: str, target_language: str = "en") -> str:
         # If target language is not English, return original text
         # as we don't have translation capability without googletrans
         return text
+
+
+@app.get("/health")
+async def health_check():
+    return JSONResponse(status_code=200, content={"status": "OK", "service": "backend"})
 
 
 @app.get("/", response_class=HTMLResponse)

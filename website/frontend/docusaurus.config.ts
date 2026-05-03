@@ -145,14 +145,7 @@ const config: Config = {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
     },
-    algolia: {
-      // The application ID provided by Algolia
-      appId: 'YOUR_ALGOLIA_APP_ID',
-      // Public API key: it is safe to commit it
-      apiKey: 'YOUR_ALGOLIA_API_KEY',
-      indexName: 'jee',
-      contextualSearch: true,
-    },
+    algolia: undefined,
     metadata: [
       {name: 'keywords', content: 'jee, AI assistant, education, learning'},
       {name: 'author', content: 'Farida Bano'},

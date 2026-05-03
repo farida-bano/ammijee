@@ -88,7 +88,9 @@ app.use(validateInput);
 app.use(express.json());
 
 // Mount better-auth routes
-app.use(auth);
+app.all('/api/auth/*', async (req, res) => {
+  return auth.handler(req, res);
+});
 
 // Mount custom routes after auth middleware
 app.use('/api', customRoutes);

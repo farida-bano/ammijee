@@ -54,6 +54,11 @@ const securityMiddleware = helmet({
 
 // Input validation middleware
 const validateInput = (req, res, next) => {
+  // Skip validation if no body
+  if (!req.body) {
+    return next();
+  }
+
   // Validate email format if present in request
   if (req.body.email && !validator.isEmail(req.body.email)) {
     return res.status(400).json({ error: 'Invalid email format' });
@@ -64,8 +69,8 @@ const validateInput = (req, res, next) => {
     // At least 8 chars, 1 uppercase, 1 lowercase, 1 number
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
     if (!passwordRegex.test(req.body.password)) {
-      return res.status(400).json({ 
-        error: 'Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number' 
+      return res.status(400).json({
+        error: 'Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number'
       });
     }
   }

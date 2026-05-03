@@ -11,8 +11,10 @@ const ChatBot = () => {
   const [isLoading, setIsLoading] = useState(false);
   const chatBoxRef = useRef(null);
   const inputRef = useRef(null);
-  
+
   const location = useLocation();
+
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
 
   // Toggle chat window
   const toggleChat = () => {
@@ -38,7 +40,7 @@ const ChatBot = () => {
 
     try {
       // Send message to backend
-      const response = await fetch('/chat-stream', {
+      const response = await fetch(`${BACKEND_URL}/chat-public`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -46,50 +48,20 @@ const ChatBot = () => {
         body: JSON.stringify({ query: userMessage.text }),
       });
 
-      if (response.ok && response.body) {
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-        let botMessageId = Date.now() + 1;
-        let botMessage = { sender: 'bot', text: '', id: botMessageId };
-
-        // Add empty bot message to start streaming
+      if (response.ok) {
+        const data = await response.json();
+        const botMessage = {
+          sender: 'bot',
+          text: data.response,
+          id: Date.now() + 1
+        };
         setMessages(prev => [...prev, botMessage]);
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split('\n');
-          buffer = lines.pop(); // Keep last incomplete line in buffer
-
-          for (const line of lines) {
-            if (line.trim() === '') continue;
-            try {
-              const data = JSON.parse(line);
-
-              if (data.token !== undefined) {
-                // Update bot message with streamed token
-                setMessages(prev => prev.map(msg => 
-                  msg.id === botMessageId 
-                    ? { ...msg, text: msg.text + data.token } 
-                    : msg
-                ));
-              } else if (data.done) {
-                break;
-              }
-            } catch (e) {
-              console.error('Error parsing streaming response:', e);
-            }
-          }
-        }
       } else {
         const errorData = await response.json();
-        setMessages(prev => [...prev, { 
-          sender: 'bot', 
-          text: `Error: ${errorData.message || response.statusText}`, 
-          id: Date.now() + 2 
+        setMessages(prev => [...prev, {
+          sender: 'bot',
+          text: `Error: ${errorData.message || response.statusText}`,
+          id: Date.now() + 2
         }]);
       }
     } catch (error) {
