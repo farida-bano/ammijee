@@ -14,8 +14,6 @@ const ChatBot = () => {
 
   const location = useLocation();
 
-  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
-
   // Toggle chat window
   const toggleChat = () => {
     setIsOpen(!isOpen);
@@ -28,7 +26,6 @@ const ChatBot = () => {
     }
   };
 
-  // Handle sending a message
   const handleSend = async (e) => {
     e.preventDefault();
     if (!inputValue.trim() || isLoading) return;
@@ -39,20 +36,20 @@ const ChatBot = () => {
     setIsLoading(true);
 
     try {
-      // Send message to backend
-      const response = await fetch(`${BACKEND_URL}/chat-public`, {
+      // Call our Vercel API proxy instead of HF directly
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ query: userMessage.text }),
+        body: JSON.stringify({ message: userMessage.text }),
       });
 
       if (response.ok) {
         const data = await response.json();
         const botMessage = {
           sender: 'bot',
-          text: data.response,
+          text: data.response || 'Sorry, I could not process your request.',
           id: Date.now() + 1
         };
         setMessages(prev => [...prev, botMessage]);
@@ -60,16 +57,16 @@ const ChatBot = () => {
         const errorData = await response.json();
         setMessages(prev => [...prev, {
           sender: 'bot',
-          text: `Error: ${errorData.message || response.statusText}`,
+          text: `Error: ${errorData.error || response.statusText}`,
           id: Date.now() + 2
         }]);
       }
     } catch (error) {
       console.error('Network or server error:', error);
-      setMessages(prev => [...prev, { 
-        sender: 'bot', 
-        text: 'Error: Could not connect to the server.', 
-        id: Date.now() + 3 
+      setMessages(prev => [...prev, {
+        sender: 'bot',
+        text: 'Error: Could not connect to the server.',
+        id: Date.now() + 3
       }]);
     } finally {
       setIsLoading(false);

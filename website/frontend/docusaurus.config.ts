@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Book',
   tagline: 'Farida Bano - With Integrated AI Assistant',
-  favicon: 'img/2.jpg',
+  favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -18,7 +18,7 @@ const config: Config = {
   url: 'https://your-docusaurus-site.example.com',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/book/',
+  baseUrl: '/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -43,7 +43,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          routeBasePath: '/', // Serve the docs at the site's root
+          routeBasePath: 'docs', // Change back to docs
           editUrl: undefined, // Explicitly set to undefined to remove "edit this page" links
           editCurrentVersion: false, // Disable editing of current version
         },
@@ -93,9 +93,10 @@ const config: Config = {
           position: 'left',
           label: 'Chapters',
         },
+        {to: '/about', label: 'About', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/your-org/physical-ai-book',
+          href: 'https://github.com/farida-bano/ammijee',
           label: 'GitHub',
           position: 'right',
         },
