@@ -94,6 +94,18 @@ ok - 🌐 **Course Website**: [ai-native.panaversity.org](http://ai-native.panav
 
 **🎥 YouTube Video (my book)
 -https://youtu.be/e8Zi5-7KOqg?si=9Nvuf5uyleoewi5w
+
+---
+
+## 🚀 **Live Deployments**
+
+### **Farida Bot Project**
+- 🤖 **Backend (Hugging Face)**: [farida-bano/farida-bot](https://huggingface.co/spaces/farida-bano/farida-bot)
+- 🌐 **Frontend (Vercel Production)**: https://frontend-sepia-zeta-89.vercel.app
+- 🔗 **Frontend (Deployment URL)**: https://frontend-m571zrdxa-farida-banos-projects.vercel.app
+- 📂 **GitHub Repository**: [farida-bot-frontend](https://github.com/farida-bano/farida-bot-frontend)
+
+---
  
 **🔓 License**: Open Source**
 
